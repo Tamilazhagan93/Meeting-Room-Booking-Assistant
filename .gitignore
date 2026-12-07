@@ -1,0 +1,14 @@
+# secrets: never commit your API key
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# streamlit / editors / OS
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store

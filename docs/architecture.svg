@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#444"/></marker>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Meeting Room Booking Assistant - Architecture</text>
+
+  <!-- Employee -->
+  <rect x="30" y="215" width="140" height="70" rx="10" fill="#fff4d6" stroke="#c9a227" stroke-width="2"/>
+  <text x="100" y="245" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Employee</text>
+  <text x="100" y="265" text-anchor="middle" font-size="12" fill="#444">plain English (CLI)</text>
+
+  <!-- Agent -->
+  <rect x="230" y="150" width="250" height="200" rx="10" fill="#e3efff" stroke="#3b78c4" stroke-width="2"/>
+  <text x="355" y="175" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Agent (agent.py)</text>
+  <text x="355" y="195" text-anchor="middle" font-size="12" fill="#444">Think → Act → Observe loop</text>
+  <text x="355" y="212" text-anchor="middle" font-size="12" fill="#444">MAX_STEPS = 8</text>
+  <rect x="250" y="228" width="210" height="28" rx="6" fill="#fff" stroke="#3b78c4"/>
+  <text x="355" y="247" text-anchor="middle" font-size="12" fill="#222">1. THINK: ask Gemini what to do</text>
+  <rect x="250" y="262" width="210" height="28" rx="6" fill="#fff" stroke="#3b78c4"/>
+  <text x="355" y="281" text-anchor="middle" font-size="12" fill="#222">2. ACT: run the function_call</text>
+  <rect x="250" y="296" width="210" height="28" rx="6" fill="#fff" stroke="#3b78c4"/>
+  <text x="355" y="315" text-anchor="middle" font-size="12" fill="#222">3. OBSERVE: send result back</text>
+
+  <!-- Gemini API -->
+  <rect x="270" y="55" width="170" height="60" rx="10" fill="#f3e6ff" stroke="#8a4fc4" stroke-width="2"/>
+  <text x="355" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Gemini API</text>
+  <text x="355" y="100" text-anchor="middle" font-size="12" fill="#444">generateContent + function calling</text>
+
+  <!-- MCP client -->
+  <rect x="540" y="195" width="150" height="110" rx="10" fill="#e1f5e5" stroke="#3f9b55" stroke-width="2"/>
+  <text x="615" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">MCP Client</text>
+  <text x="615" y="242" text-anchor="middle" font-size="12" fill="#444">mcp_client.py</text>
+  <text x="615" y="262" text-anchor="middle" font-size="12" fill="#444">connect · list tools</text>
+  <text x="615" y="278" text-anchor="middle" font-size="12" fill="#444">→ tool definitions</text>
+  <text x="615" y="294" text-anchor="middle" font-size="12" fill="#444">call_tool · close</text>
+
+  <!-- MCP server -->
+  <rect x="728" y="120" width="164" height="260" rx="10" fill="#ffe9e0" stroke="#d2602f" stroke-width="2"/>
+  <text x="810" y="147" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">MCP Server</text>
+  <text x="810" y="165" text-anchor="middle" font-size="12" fill="#444">server.py</text>
+  <text x="810" y="190" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Tools</text>
+  <text x="810" y="208" text-anchor="middle" font-size="11" fill="#444">list_rooms</text>
+  <text x="810" y="224" text-anchor="middle" font-size="11" fill="#444">check_availability</text>
+  <text x="810" y="240" text-anchor="middle" font-size="11" fill="#444">find_available_rooms</text>
+  <text x="810" y="256" text-anchor="middle" font-size="11" fill="#444">book_room</text>
+  <text x="810" y="272" text-anchor="middle" font-size="11" fill="#444">cancel_booking</text>
+  <text x="810" y="288" text-anchor="middle" font-size="11" fill="#444">list_my_bookings</text>
+  <text x="810" y="316" text-anchor="middle" font-size="12" font-weight="bold" fill="#222">Enforces all rules</text>
+  <text x="810" y="334" text-anchor="middle" font-size="10.5" fill="#444">hours · 30-min steps · overlap</text>
+  <text x="810" y="350" text-anchor="middle" font-size="11" fill="#444">capacity · 30-day window</text>
+  <text x="810" y="366" text-anchor="middle" font-size="10.5" fill="#444">owner-only cancel → isError</text>
+
+  <!-- Data -->
+  <rect x="728" y="440" width="164" height="80" rx="10" fill="#f0f0f0" stroke="#777" stroke-width="2"/>
+  <text x="810" y="468" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">data/*.json</text>
+  <text x="810" y="487" text-anchor="middle" font-size="11" fill="#444">rooms · employees</text>
+  <text x="810" y="503" text-anchor="middle" font-size="11" fill="#444">bookings (in memory)</text>
+
+  <!-- Arrows -->
+  <line x1="170" y1="250" x2="228" y2="250" stroke="#444" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="355" y1="148" x2="355" y2="117" stroke="#444" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="480" y1="250" x2="538" y2="250" stroke="#444" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="690" y1="250" x2="726" y2="250" stroke="#444" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="810" y1="382" x2="810" y2="438" stroke="#444" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <!-- Arrow labels -->
+  <text x="199" y="238" text-anchor="middle" font-size="10" fill="#444">text</text>
+  <text x="372" y="137" font-size="10" fill="#444">contents + tools / function_call</text>
+  <text x="509" y="238" text-anchor="middle" font-size="10" fill="#444">call</text>
+  <text x="709" y="214" text-anchor="middle" font-size="10" fill="#444">stdio</text>
+  <text x="709" y="228" text-anchor="middle" font-size="9" fill="#444">JSON-RPC</text>
+  <text x="820" y="414" font-size="10" fill="#444">read / write</text>
+
+  <!-- Legend / notes -->
+  <rect x="30" y="400" width="640" height="130" rx="10" fill="#fafafa" stroke="#bbb"/>
+  <text x="46" y="424" font-size="13" font-weight="bold" fill="#222">Key design points</text>
+  <text x="46" y="446" font-size="12" fill="#333">• Gemini only decides WHAT to call; the server decides whether it is ALLOWED.</text>
+  <text x="46" y="466" font-size="12" fill="#333">• The agent never touches room data: it only sees the tools the MCP client lists.</text>
+  <text x="46" y="486" font-size="12" fill="#333">• Rejections come back as isError: true + reason + next step; Gemini explains them.</text>
+  <text x="46" y="506" font-size="12" fill="#333">• Overlap check and insert run in one synchronous block, so no double booking.</text>
+</svg>

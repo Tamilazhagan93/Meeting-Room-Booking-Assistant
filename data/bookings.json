@@ -1,0 +1,6 @@
+[
+  {"id": "BK-1001", "room": "Nilgiri",      "employee_id": "E104", "date": "2027-01-11", "start": "10:00", "end": "11:00", "attendees": 5,  "title": "Sprint planning"},
+  {"id": "BK-1002", "room": "Kanchenjunga", "employee_id": "E105", "date": "2027-01-11", "start": "14:00", "end": "16:00", "attendees": 10, "title": "Quarterly review"},
+  {"id": "BK-1003", "room": "Everest",      "employee_id": "E103", "date": "2027-01-11", "start": "13:00", "end": "14:00", "attendees": 4,  "title": "Vendor sync"},
+  {"id": "BK-1004", "room": "Annapurna",    "employee_id": "E102", "date": "2027-01-12", "start": "09:00", "end": "10:00", "attendees": 3,  "title": "1:1 planning"}
+]
